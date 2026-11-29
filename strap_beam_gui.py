@@ -2648,7 +2648,7 @@ https://github.com/buddyd16/Structural-Engineering/blob/master/LICENSE"""
         self.ftg1_text = self.ftg1_text + 'Face of Ftg to Face of Strap = L = D/2 - Bstrap/2 = {0:.2f} ft\n'.format(lb1)
         self.ftg1_text = self.ftg1_text + 'Mu = Qu * B * L^2 / 2.0 = {0:.2f} ft-kips\n'.format(Mu1)
 
-        rho1 = (0.85*fpc_psi*(1-(1-(Mu1_inlbs/(0.838*b1_in*(d1_in**2)*fpc_psi)))**0.5))/fy_psi
+        rho1 = (0.85*fpc_psi*(1-(1-(Mu1_inlbs/(0.3825*b1_in*(d1_in**2)*fpc_psi)))**0.5))/fy_psi
         rho_max = 0.319 * beta1 * (fpc_psi/fy_psi)
         as1_calc = rho1*b1_in*d1_in
         as1_min = 0.0018*b1_in*h1_in
@@ -2777,7 +2777,7 @@ https://github.com/buddyd16/Structural-Engineering/blob/master/LICENSE"""
         self.ftg2_text = self.ftg2_text + 'Face of Ftg to Face of Strap = L = D/2 - Bstrap/2 = {0:.2f} ft\n'.format(lb2)
         self.ftg2_text = self.ftg2_text + 'Mu = Qu * B * L^2 / 2.0 = {0:.2f} ft-kips\n'.format(Mu2)
 
-        rho2 = (0.85*fpc_psi*(1-(1-(Mu2_inlbs/(0.838*b2_in*(d2_in**2)*fpc_psi)))**0.5))/fy_psi
+        rho2 = (0.85*fpc_psi*(1-(1-(Mu2_inlbs/(0.3825*b2_in*(d2_in**2)*fpc_psi)))**0.5))/fy_psi
         rho_max = 0.319 * beta1 * (fpc_psi/fy_psi)
         as2_calc = rho2*b2_in*d2_in
         as2_min = 0.0018*b2_in*h2_in
