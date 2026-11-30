@@ -116,7 +116,7 @@ class main_window:
         self.status_sumv = tk.IntVar()
         tk.Checkbutton(self.graphics_frame_r , text=' : Sum V = 0', variable=self.status_sumv, font=self.helv, state=tk.DISABLED).grid(row=2, column=0, sticky = tk.W)
         self.status_summ = tk.IntVar()
-        tk.Checkbutton(self.graphics_frame_r , text=' : Sum M = 0', variable=self.status_sumv, font=self.helv, state=tk.DISABLED).grid(row=2, column=1, sticky = tk.W)
+        tk.Checkbutton(self.graphics_frame_r , text=' : Sum M = 0', variable=self.status_summ, font=self.helv, state=tk.DISABLED).grid(row=2, column=1, sticky = tk.W)
         self.status_ftg1v = tk.IntVar()
         tk.Checkbutton(self.graphics_frame_r , text=' : FTG_L Shear', variable=self.status_ftg1v, font=self.helv, state=tk.DISABLED).grid(row=3, column=0, sticky = tk.W)
         self.status_ftg1f = tk.IntVar()
@@ -1422,7 +1422,7 @@ https://github.com/buddyd16/Structural-Engineering/blob/master/LICENSE"""
 
         ps = s_swr_kips
         pu = dl_factor*ps
-        x = b1_ft + ls_ft + strap_l_over_ftg2
+        x = b1_ft + ls_ft + (strap_l_over_ftg2/2.0)
         xm = (b1_ft/2.0) + ls_ft + (strap_l_over_ftg2/2.0)
         ms = ps*xm
         mu = pu*xm
@@ -3118,7 +3118,7 @@ https://github.com/buddyd16/Structural-Engineering/blob/master/LICENSE"""
 
         self.strap_text = self.strap_text + '\nVu - d from left = {0:.2f} kips\n--Shear at right resisted by foundation shear core (see ftg E/W design)--\n'.format(Vu_left)
 
-        vs_max = 8*bs_in*d_in*fpc_psi**0.5
+        vs_max = 8*bs_in*d_in*(fpc_psi**0.5)*(1/1000.0)
         phi_vs_max = vs_max*0.75
         vn_max = phi_vc_flexural_shear + phi_vs_max
         if Vu > vn_max:
